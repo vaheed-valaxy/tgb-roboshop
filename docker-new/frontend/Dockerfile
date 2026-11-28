@@ -24,7 +24,7 @@ COPY roboshop.conf /etc/nginx/conf.d/roboshop.conf
 
 # Ensure Nginx configuration is readable
 # RUN chmod 644 /etc/nginx/nginx.conf && \
-RUN chmod 644 /etc/nginx/conf.d/*.conf \
+RUN chmod 644 /etc/nginx/conf.d/*.conf && \
     chmod -R 755 /etc/nginx/ssl
 
 # Copy frontend static files
