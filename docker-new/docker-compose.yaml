@@ -33,7 +33,7 @@ services:
     container_name: user
     environment:
       MONGO: "true"
-      REDIS_URL: 'redis://redis:6379'
+      REDIS_URL: "redis://redis:6379"
       MONGO_URL: "mongodb://mongodb:27017/users"
     depends_on:
     - redis
@@ -98,12 +98,12 @@ services:
     volumes:
     - rabbitmq:/var/lib/rabbitmq
 networks:
-  default: # this means all the services in this file use this network
+  default:                 # this means all the services in this file use this network
     name: roboshop
     driver: bridge
-    external: false # if true it should be created manually, if false docker creates this network
+    external: false        # if true it should be created manually, if false docker creates this network
 volumes:
-  mongodb: # docker volume create mongodb
-  redis: # docker volume create redis
-  mysql: # docker volume create mysql
-  rabbitmq: # docker volume create rabbitmq
+  mongodb:                 # docker volume create mongodb
+  redis:                   # docker volume create redis
+  mysql:                   # docker volume create mysql
+  rabbitmq:                # docker volume create rabbitmq
