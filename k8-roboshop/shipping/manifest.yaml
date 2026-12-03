@@ -43,7 +43,7 @@ spec:
           httpGet:
             path: /health
             port: liveness-port
-            # we are giving 5 minutes to start the application
+            # we are giving 4 minutes to start the application
           initialDelaySeconds: 30
           failureThreshold: 20
           periodSeconds: 10
