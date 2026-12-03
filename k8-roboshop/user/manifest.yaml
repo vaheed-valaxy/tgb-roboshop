@@ -34,7 +34,7 @@ spec:
     spec:
       containers:
       - name: user
-        image: joindevops/user:4.0.0
+        image: vaheeddockerhub/user:4.0.0                        # joindevops/user:4.0.0
         envFrom:
         - configMapRef:
             name: user
