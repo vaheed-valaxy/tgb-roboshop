@@ -6,5 +6,6 @@ metadata:
 spec:
   serviceRef:
     name: frontend # route traffic to the awesome-service
-    port: 80
-  targetGroupARN: arn:aws:elasticloadbalancing:us-east-1:160885265516:targetgroup/roboshop-dev-frontend/e3823ee387f0664c
+    port: 8080
+  targetGroupName: roboshop-dev-frontend-tg
+  # targetGroupARN: arn:aws:elasticloadbalancing:us-east-1:160885265516:targetgroup/roboshop-dev-frontend/e3823ee387f0664c
