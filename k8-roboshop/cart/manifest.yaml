@@ -34,7 +34,7 @@ spec:
     spec:
       containers:
       - name: cart
-        image: joindevops/cart:4.0.0
+        image: vaheeddockerhub/cart:4.0.0          # joindevops/cart:4.0.0
         envFrom:
         - configMapRef:
             name: cart
