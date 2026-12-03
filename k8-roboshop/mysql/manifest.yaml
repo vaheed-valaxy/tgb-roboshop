@@ -5,7 +5,8 @@ metadata:
   namespace: roboshop
 type: Opaque
 data:
-  MYSQL_ALLOW_EMPTY_PASSWORD: "eWVzCg=="
+  # MYSQL_ALLOW_EMPTY_PASSWORD: "eWVzCg=="            # yes
+  MYSQL_ROOT_PASSWORD: "Um9ib1Nob3BAMQo="
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -33,8 +34,8 @@ spec:
     spec:
       containers:
       - name: mysql
-        image: joindevops/mysql:4.0.0
-        args: ["--mysql-native-password=ON"]
+        image: vaheeddockerhub/roboshop-mysql:4.0.0                           # joindevops/mysql:4.0.0
+        # args: ["--mysql-native-password=ON"]
         env:
         - name: MYSQL_ROOT_PASSWORD
           value: "RoboShop@1"
@@ -55,5 +56,5 @@ spec:
     component: mysql
   ports:
     - protocol: TCP
-      port: 3306 # service port
+      port: 3306       # service port
       targetPort: 3306 # container port
