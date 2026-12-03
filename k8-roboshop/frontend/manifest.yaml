@@ -121,7 +121,7 @@ metadata:
     tier: frontend
     component: frontend
 spec:
-  type: LoadBalancer
+  type: NodePort                          # LoadBalancer
   selector:
     project: roboshop
     tier: frontend
