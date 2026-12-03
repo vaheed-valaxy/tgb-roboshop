@@ -6,7 +6,7 @@ metadata:
 type: Opaque
 data:
   # MYSQL_ALLOW_EMPTY_PASSWORD: "eWVzCg=="            # yes
-  MYSQL_ROOT_PASSWORD: "Um9ib1Nob3BAMQo="
+  MYSQL_ROOT_PASSWORD: "Um9ib1Nob3BAMQo="             # "RoboShop@1"
 ---
 apiVersion: apps/v1
 kind: Deployment
