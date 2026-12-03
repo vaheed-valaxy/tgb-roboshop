@@ -47,7 +47,7 @@ spec:
     spec:
       containers:
       - name: payment
-        image: joindevops/payment:4.0.0
+        image: joindevops/payment:4.0.0                          # joindevops/payment:4.0.0
         ports:
         - name: liveness-port
           containerPort: 8080
