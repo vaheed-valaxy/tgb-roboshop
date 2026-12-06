@@ -23,5 +23,4 @@ RUN chmod -R 755 /app
 
 USER 1111:2222
 EXPOSE 8080
-
 CMD ["node", "server.js"]
