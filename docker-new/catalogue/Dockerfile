@@ -1,28 +1,26 @@
+# Stage: 1 - BUILD
 FROM node:20.20.2-alpine3.22 AS builder
-# creates /app and set the directory to /app
 WORKDIR /app
 COPY package.json .
 COPY *.js .
-# node_modules
-RUN npm install 
+RUN npm install
 
+# Stage: 2 - RUN
 FROM node:20.20.2-alpine3.22
 WORKDIR /app
-# ENV MONGO="true" \
-#     MONGO_URL="mongodb://mongodb:27017/catalogue"
-COPY --from=builder /app /app
-RUN addgroup -S roboshop && adduser -S -G roboshop roboshop && \
-    chown -R roboshop:roboshop /app
-USER roboshop
+
+# Create group with GID 2222
+# Create user with UID 1111
+RUN addgroup -S -g 2222 roboshop && \
+    adduser -S -u 1111 -G roboshop roboshop-catalogue
+
+# Copy application files with correct ownership
+COPY --from=builder --chown=1111:2222 /app /app
+
+# Ensure application files are readable by the non-root user
+# RUN chmod -R u=rwX,g=rX,o=rX /app
+RUN chmod -R 755 /app
+
+USER 1111:2222
 EXPOSE 8080
 CMD ["node", "server.js"]
-
-# FROM node:20
-# # this creates /app and move there
-# WORKDIR /app
-# COPY package.json .
-# COPY *.js .
-# RUN npm install
-# ENV MONGO="true" \
-#     MONGO_URL="mongodb://mongodb:27017/catalogue"
-# CMD ["node", "server.js"]
