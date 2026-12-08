@@ -4,32 +4,34 @@ FROM nginx:1.24.0-alpine3.17-slim
 RUN rm -rf /usr/share/nginx/html/* && \
     rm -f /etc/nginx/conf.d/default.conf
 
-# Create Nginx temporary directories
-RUN mkdir -p /var/cache/nginx/client_temp && \
-    mkdir -p /var/cache/nginx/proxy_temp && \
-    mkdir -p /var/cache/nginx/fastcgi_temp && \
-    mkdir -p /var/cache/nginx/uwsgi_temp && \
-    mkdir -p /var/cache/nginx/scgi_temp && \
-    chown -R 101:101 /var/cache/nginx
+# Prepare directories required by non-root Nginx
+RUN mkdir -p \
+    /var/cache/nginx/client_temp \
+    /var/cache/nginx/proxy_temp \
+    /var/cache/nginx/fastcgi_temp \
+    /var/cache/nginx/uwsgi_temp \
+    /var/cache/nginx/scgi_temp \
+    /run && \
+    chown -R 101:101 /var/cache/nginx /run && \
+    find /var/cache/nginx /run -type d -exec chmod 755 {} \; && \
+    find /var/cache/nginx /run -type f -exec chmod 644 {} \;
 
-# Configure Nginx to use a non-root writable PID location
-# Remove the unnecessary user directive
-RUN sed -i 's#pid /var/run/nginx.pid;#pid /tmp/nginx.pid;#' /etc/nginx/nginx.conf && \
-    sed -i '/^[[:space:]]*user[[:space:]]/d' /etc/nginx/nginx.conf
+# Remove unnecessary user directive
+RUN sed -i '/^[[:space:]]*user[[:space:]]/d' /etc/nginx/nginx.conf
 
 # Copy custom Nginx configuration
 COPY roboshop.conf /etc/nginx/conf.d/roboshop.conf
 
-# Ensure Nginx configuration is readable
-RUN chmod 644 /etc/nginx/conf.d/*.conf
+# Ensure configuration is readable
+RUN chmod 644 /etc/nginx/conf.d/roboshop.conf
 
 # Copy frontend static files
 COPY --chown=root:root static/ /usr/share/nginx/html/
 
-# Set appropriate static file permissions
+# Static files must be readable by non-root Nginx
 RUN chmod -R u=rwX,go=rX /usr/share/nginx/html
 
-# Run Nginx as non-root user nginx(UID 101, GID 101)
+# Run as non-root
 USER 101:101
 
 EXPOSE 8080
