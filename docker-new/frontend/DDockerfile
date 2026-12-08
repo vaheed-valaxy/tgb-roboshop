@@ -25,7 +25,7 @@ RUN chmod 644 /etc/nginx/conf.d/*.conf
 COPY --chown=root:root static/ /usr/share/nginx/html/
 
 # Set appropriate static file permissions
-# RUN chmod 755 usr/share/nginx/html
+# RUN chmod -R 755 usr/share/nginx/html
 RUN chmod -R u=rwX,go=rX /usr/share/nginx/html
 
 # Run Nginx as non-root user
